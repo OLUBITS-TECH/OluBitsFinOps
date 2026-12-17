@@ -90,3 +90,88 @@ The intended project reference relationships are:
 These boundaries were established in Task 15.
 
 Automated architectural enforcement may be introduced as part of the testing and quality strategy.
+
+
+## API and Layer Responsibility Conventions
+
+### Controllers
+
+Controllers are responsible for:
+
+- Receiving and handling HTTP requests.
+- Handling request binding and HTTP-level validation.
+- Delegating application operations to Application services.
+- Returning appropriate HTTP responses and status codes.
+
+Controllers must not contain core business logic or access the database directly.
+
+### Data Transfer Objects (DTOs)
+
+DTOs define the data exchanged across application boundaries.
+
+- Application DTOs represent use-case inputs and outputs.
+- API-specific DTOs may be introduced when HTTP contracts differ from application contracts.
+- DTOs must not contain core business logic or persistence behaviour.
+- Domain entities should not be exposed directly as API responses.
+
+### Application Services
+
+Application services are responsible for:
+
+- Coordinating application use cases.
+- Performing application-level validation.
+- Creating or interacting with domain entities.
+- Accessing persistence and external services through abstractions.
+- Returning application results to the calling layer.
+
+Application services must not depend directly on Infrastructure implementations or HTTP-specific types.
+
+### Domain Entities
+
+Domain entities are responsible for:
+
+- Representing core business concepts.
+- Maintaining valid business state.
+- Enforcing business rules and invariants.
+- Encapsulating domain behaviour.
+
+Domain entities must remain independent of HTTP, database persistence and external service implementations.
+
+### Repository Interfaces and Implementations
+
+Repository interfaces required by application workflows belong in the Application layer.
+
+Concrete repository implementations belong in the Infrastructure layer.
+
+Infrastructure is responsible for:
+
+- Database access through Entity Framework Core.
+- Entity persistence and retrieval.
+- Database-specific configurations and migrations.
+- External service integrations.
+
+Repository implementations must not take ownership of core business rules.
+
+### Dependency Injection
+
+Dependencies should be supplied through constructor injection where appropriate.
+
+The API project serves as the composition root, where application services and infrastructure implementations are registered.
+
+Application services should depend on abstractions for infrastructure operations rather than instantiate concrete infrastructure classes.
+
+### Example Request Flow
+
+The following illustrates the intended flow for recording an expense:
+
+1. A client submits an HTTP POST request containing expense details.
+2. The API controller receives and validates the request format.
+3. The controller delegates the operation to an Application service.
+4. The Application service creates an Expense domain entity.
+5. The Domain entity enforces its business rules.
+6. The Application service calls a repository interface.
+7. The Infrastructure repository implementation persists the expense.
+8. The Application service returns the operation result.
+9. The API controller returns an appropriate HTTP response.
+
+This example represents the intended architecture and does not imply that the expense-recording feature has already been implemented.

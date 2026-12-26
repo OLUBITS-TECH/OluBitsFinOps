@@ -96,3 +96,54 @@ and conventions defined in:
 
 - [Application Architecture](architecture.md)
 - [Project Structure](project-structure.md)
+- ## Commit Message Conventions
+
+OluBitsFinOps follows a lightweight commit-message convention
+to maintain a clear and understandable repository history.
+
+Commit messages should follow this format:
+
+`<type>: <short-description>`
+
+Supported commit types include:
+
+- `feat`: Introduces new functionality.
+- `fix`: Corrects a defect.
+- `docs`: Updates documentation.
+- `refactor`: Restructures code without changing its behaviour.
+- `test`: Adds or updates automated tests.
+- `chore`: Performs routine maintenance or project configuration.
+- `ci`: Updates continuous integration or deployment pipelines.
+- `build`: Updates the build system or dependencies.
+
+Examples of valid commit messages:
+
+- `feat: add expense recording endpoint`
+- `fix: correct transaction amount validation`
+- `docs: document application architecture`
+- `refactor: simplify expense validation logic`
+- `test: add expense service unit tests`
+- `chore: configure solution projects`
+- `ci: configure Azure build pipeline`
+
+Commit messages should:
+
+- Clearly describe the purpose of the change.
+- Use concise and meaningful descriptions.
+- Use an imperative verb such as add, fix or update.
+- Avoid vague descriptions such as update, changes or fix stuff.
+
+## Commit Size and Scope
+
+Each commit should represent a logical and meaningful change.
+
+Developers should:
+
+- Keep commits focused on a single purpose.
+- Avoid combining unrelated changes in one commit.
+- Review staged changes before committing.
+- Avoid committing secrets or sensitive configuration.
+- Ensure changes are buildable and tested where applicable.
+
+Commits must follow the branching and Pull Request conventions
+defined in this document.
